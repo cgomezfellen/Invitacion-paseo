@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Circular N° 8345: Paseo de Curso 2026</title>
+    
+    <!-- Tailwind CSS para diseño responsivo y utilidades -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Tipografías manuscritas y de máquina de escribir -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Patrick+Hand&family=Special+Elite&display=swap" rel="stylesheet">
+    
+    <!-- Librería para efecto de confeti al firmar -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        /* =========================================================
+           ESTILOS PERSONALIZADOS (TEXTURA DE CUADERNO Y DETALLES)
+           ========================================================= */
+        :root {
+            --paper-bg: #fdfbf7;
+            --line-color: #d1e3f0;
+            --margin-red: #f28b82;
+            --ink-blue: #1a365d;
+            --highlighter-yellow: #fef08a;
+            --highlighter-pink: #fbcfe8;
+        }
+
+        body {
+            background-color: #e5e7eb;
+            background-image: radial-gradient(#cbd5e1 1.5px, transparent 1.5px);
+            background-size: 24px 24px;
+            font-family: 'Patrick Hand', cursive;
+            color: #2d3748;
+            overflow-x: hidden;
+        }
+
+        /* Textura de hoja de cuaderno cuadriculado con margen rojo */
+        .notebook-sheet {
+            background-color: var(--paper-bg);
+            background-image: 
+                linear-gradient(90deg, transparent 48px, var(--margin-red) 48px, var(--margin-red) 50px, transparent 50px),
+                linear-gradient(var(--line-color) 1px, transparent 1px),
+                linear-gradient(90deg, var(--line-color) 1px, transparent 1px);
+            background-size: 100% 100%, 24px 24px, 24px 24px;
+            background-position: 0 0, 0 0, 0 0;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12), 0 3px 10px rgba(0, 0, 0, 0.08);
+            position: relative;
+        }
+
+        /* Espiral metálico del cuaderno en el borde izquierdo */
+        .notebook-spiral {
+            position: absolute;
+            top: 24px;
+            bottom: 24px;
+            left: 10px;
+            width: 24px;
+            background-image: radial-gradient(circle at 12px 14px, #334155 5px, #94a3b8 6px, transparent 7px),
+                              linear-gradient(90deg, #64748b 0%, #cbd5e1 45%, #475569 100%);
+            background-size: 24px 36px, 14px 10px;
+            background-repeat: repeat-y, repeat-y;
+            background-position: 0 0, 0 10px;
+            pointer-events: none;
+            z-index: 15;
+        }
+
+        /* Ajuste del margen rojo y espiral en pantallas pequeñas */
+        @media (max-width: 640px) {
+            .notebook-sheet {
+                background-image: 
+                    linear-gradient(90deg, transparent 34px, var(--margin-red) 34px, var(--margin-red) 36px, transparent 36px),
+                    linear-gradient(var(--line-color) 1px, transparent 1px),
+                    linear-gradient(90deg, var(--line-color) 1px, transparent 1px);
+            }
+            .notebook-spiral {
+                left: 5px;
+                width: 20px;
+            }
+        }
+
+        /* Tipografías específicas */
+        .font-typewriter {
+            font-family: 'Courier Prime', monospace;
+        }
+        .font-stamp {
+            font-family: 'Special Elite', cursive;
+        }
+        .font-hand {
+            font-family: 'Patrick Hand', cursive;
+        }
+
+        /* Efecto de cinta adhesiva (Washi Tape / Scotch) en las esquinas */
+        .washi-tape {
+            position: absolute;
+            width: 110px;
+            height: 30px;
+            background-color: rgba(254, 240, 138, 0.75);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+            backdrop-filter: blur(1px);
+            z-index: 10;
+            border-left: 2px dashed rgba(0,0,0,0.1);
+            border-right: 2px dashed rgba(0,0,0,0.1);
+        }
+        .tape-top-left {
+            top: -12px;
+            left: -25px;
+            transform: rotate(-32deg);
+            background-color: rgba(251, 207, 232, 0.8);
+        }
+        .tape-top-right {
+            top: -10px;
+            right: -25px;
+            transform: rotate(28deg);
+            background-color: rgba(186, 230, 253, 0.8);
+        }
+
+        /* Efecto destacador (resaltador) */
+        .highlight-yellow {
+            background: linear-gradient(104deg, rgba(254, 240, 138, 0) 0.9%, rgba(254, 240, 138, 1) 2.4%, rgba(254, 240, 138, 0.8) 5.8%, rgba(254, 240, 138, 0.9) 93%, rgba(254, 240, 138, 0.7) 98%, rgba(254, 240, 138, 0) 100%);
+            padding: 0 6px;
+            border-radius: 4px;
+        }
+        .highlight-pink {
+            background: linear-gradient(104deg, rgba(251, 207, 232, 0) 0.9%, rgba(251, 207, 232, 1) 2.4%, rgba(251, 207, 232, 0.8) 5.8%, rgba(251, 207, 232, 0.9) 93%, rgba(251, 207, 232, 0.7) 98%, rgba(251, 207, 232, 0) 100%);
+            padding: 0 6px;
+            border-radius: 4px;
+        }
+
+        /* Animación del timbre de autorización */
+        @keyframes stampSlam {
+            0% {
+                opacity: 0;
+                transform: scale(3.5) rotate(-25deg);
+            }
+            60% {
+                opacity: 1;
+                transform: scale(0.9) rotate(-12deg);
+            }
+            80% {
+                transform: scale(1.05) rotate(-14deg);
+            }
+            100% {
+                opacity: 0.92;
+                transform: scale(1) rotate(-13deg);
+            }
+        }
+
+        .stamp-animated {
+            animation: stampSlam 0.45s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+        }
+
+        /* Línea punteada de recorte de colilla */
+        .cut-line {
+            border-top: 2px dashed #64748b;
+            position: relative;
+        }
+        .cut-line::before {
+            content: '✂️';
+            position: absolute;
+            top: -14px;
+            left: 8px;
+            background: var(--paper-bg);
+            padding: 0 4px;
+            font-size: 16px;
+        }
+
+        /* Estilo de checkbox personalizado */
+        .custom-checkbox:checked + span {
+            text-decoration: line-through;
+            color: #64748b;
+        }
+
+        /* Transición suave para el botón escapista */
+        #btn-no-voy {
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s;
+        }
+
+        /* =========================================================
+           ESTILOS DEL SOBRE MANILA INTERACTIVO (PANTALLA INICIAL)
+           ========================================================= */
+        #envelope-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            background-color: #e5e7eb;
+            background-image: radial-gradient(#cbd5e1 1.5px, transparent 1.5px);
+            background-size: 24px 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            transition: opacity 0.65s ease, visibility 0.65s ease;
+        }
+
+        #envelope-overlay.fade-out {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .envelope-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 440px;
+            height: 290px;
+            perspective: 1200px;
+            cursor: pointer;
+            user-select: none;
+            transition: transform 0.3s ease;
+        }
+
+        .envelope-wrapper:hover {
+            transform: translateY(-4px);
+        }
+
+        /* Cuerpo trasero del sobre manila */
+        .envelope-back {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(145deg, #d6b37c 0%, #c49b5f 100%);
+            border-radius: 10px;
+            box-shadow: 0 22px 45px rgba(0, 0, 0, 0.22), inset 0 0 25px rgba(120, 75, 25, 0.22);
+            border: 2px solid #a87f44;
+        }
+
+        /* Carta asomando desde el interior del sobre */
+        .envelope-letter-peek {
+            position: absolute;
+            left: 6%;
+            right: 6%;
+            bottom: 12px;
+            height: 86%;
+            background-color: var(--paper-bg);
+            background-image:
+                linear-gradient(90deg, transparent 28px, var(--margin-red) 28px, var(--margin-red) 30px, transparent 30px),
+                linear-gradient(var(--line-color) 1px, transparent 1px),
+                linear-gradient(90deg, var(--line-color) 1px, transparent 1px);
+            background-size: 100% 100%, 20px 20px, 20px 20px;
+            border-radius: 6px;
+            border: 1px solid #cbd5e1;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.12);
+            z-index: 2;
+            padding: 16px 16px 16px 40px;
+            transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.45s, box-shadow 0.45s ease 0.45s;
+            overflow: hidden;
+        }
+
+        .envelope-wrapper.open .envelope-letter-peek {
+            transform: translateY(-165px) scale(1.03) rotate(-1deg);
+            box-shadow: 0 14px 28px rgba(0, 0, 0, 0.22);
+        }
+
+        /* Bolsillo frontal del sobre (pliegues izquierdo, derecho e inferior) */
+        .envelope-front {
+            position: absolute;
+            inset: 0;
+            z-index: 3;
+            border-radius: 10px;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .envelope-front::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, #deb982 0%, #cca266 100%);
+            clip-path: polygon(0 0, 50% 56%, 100% 0, 100% 100%, 0 100%);
+            border-bottom: 2px solid #9e763c;
+        }
+
+        /* Costura decorativa en el borde del sobre */
+        .envelope-stitching {
+            position: absolute;
+            inset: 8px;
+            border: 1.5px dashed rgba(113, 63, 18, 0.45);
+            border-radius: 6px;
+            z-index: 4;
+            pointer-events: none;
+        }
+
+        /* Etiqueta de oficina y timbre rojo en el frente del sobre */
+        .envelope-label-card {
+            position: absolute;
+            bottom: 18px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-1deg);
+            width: 82%;
+            background: #fffbeb;
+            border: 1.5px solid #92400e;
+            border-radius: 6px;
+            padding: 8px 12px;
+            text-align: center;
+            z-index: 4;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.14);
+        }
+
+        .envelope-urgent-stamp {
+            position: absolute;
+            top: 46%;
+            right: 18px;
+            transform: rotate(-14deg);
+            border: 2.5px solid #dc2626;
+            color: #dc2626;
+            font-family: 'Special Elite', cursive;
+            font-size: 11px;
+            font-weight: bold;
+            padding: 2px 7px;
+            border-radius: 4px;
+            background: rgba(255, 255, 255, 0.72);
+            z-index: 4;
+            letter-spacing: 0.05em;
+        }
+
+        /* Solapa superior del sobre con rotación 3D */
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 62%;
+            background: linear-gradient(180deg, #e3be87 0%, #cfa467 100%);
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            transform-origin: top center;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.1s linear 0.25s;
+            z-index: 5;
+            filter: drop-shadow(0 5px 6px rgba(0, 0, 0, 0.18));
+        }
+
+        .envelope-wrapper.open .envelope-flap {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+
+        /* Sello / Botón circular central para abrir el sobre */
+        .envelope-seal-btn {
+            position: absolute;
+            top: 48%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 6;
+            width: 78px;
+            height: 78px;
+            border-radius: 9999px;
+            background: radial-gradient(circle at 30% 30%, #ef4444, #991b1b);
+            border: 3px dashed #fecaca;
+            color: #fff;
+            font-family: 'Courier Prime', monospace;
+            font-weight: 700;
+            font-size: 11px;
+            line-height: 1.15;
+            text-transform: uppercase;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 16px rgba(153, 27, 27, 0.45), inset 0 2px 4px rgba(255, 255, 255, 0.35);
+            transition: transform 0.25s ease, opacity 0.3s ease;
+            cursor: pointer;
+        }
+
+        .envelope-wrapper:hover .envelope-seal-btn {
+            transform: translate(-50%, -50%) scale(1.08);
+        }
+
+        .envelope-wrapper.open .envelope-seal-btn {
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0.6);
+            pointer-events: none;
+        }
+
+        /* Animación de entrada de la hoja principal al abrirse el sobre */
+        .notebook-hidden {
+            opacity: 0;
+            transform: translateY(28px) scale(0.97);
+            pointer-events: none;
+        }
+
+        .notebook-revealed {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            pointer-events: auto;
+            transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+    </style>
+</head>
+<body class="py-6 px-3 sm:py-10 sm:px-6 flex justify-center items-start min-h-screen">
+
+    <!-- =====================================================================
+         PANTALLA INICIAL: SOBRE MANILA INTERACTIVO
+         ===================================================================== -->
+    <div id="envelope-overlay" role="dialog" aria-label="Sobre cerrado con Circular N° 8345">
+        <p class="font-typewriter text-xs sm:text-sm uppercase tracking-widest text-slate-600 mb-6 bg-white/80 px-3.5 py-1.5 rounded-full border border-slate-300 shadow-sm animate-bounce">
+            ✉️ Toca el sobre para abrir tu circular
+        </p>
+
+        <div id="envelope-wrapper" class="envelope-wrapper" onpointerdown="abrirSobre()" onclick="abrirSobre()">
+            <!-- Parte trasera del sobre -->
+            <div class="envelope-back"></div>
+
+            <!-- Hoja de cuaderno asomando desde adentro -->
+            <div class="envelope-letter-peek">
+                <div class="font-typewriter text-[10px] font-bold text-slate-800 uppercase tracking-wider">Circular N° 8345</div>
+                <div class="font-typewriter text-sm font-bold text-slate-900">PASEO DE CURSO 2026</div>
+                <div class="text-xs text-indigo-800 font-bold mt-0.5">Edición Especial: Solo Chicas ✨</div>
+                <div class="mt-2 h-1.5 w-3/4 bg-slate-300 rounded"></div>
+                <div class="mt-1.5 h-1.5 w-1/2 bg-slate-300 rounded"></div>
+            </div>
+
+            <!-- Bolsillo frontal y detalles -->
+            <div class="envelope-front"></div>
+            <div class="envelope-stitching"></div>
+
+            <!-- Timbre rojo de urgencia -->
+            <div class="envelope-urgent-stamp">URGENTE / SOLO CHICAS</div>
+
+            <!-- Etiqueta principal del sobre -->
+            <div class="envelope-label-card">
+                <div class="font-typewriter text-[10px] sm:text-xs font-bold text-amber-900 uppercase tracking-wider">
+                    Oficina de Recreo y Esparcimiento
+                </div>
+                <div class="font-typewriter text-xs sm:text-sm font-bold text-slate-900 mt-0.5">
+                    CIRCULAR N° 8345 - PASEO DE CURSO 2026
+                </div>
+            </div>
+
+            <!-- Solapa superior 3D -->
+            <div class="envelope-flap"></div>
+
+            <!-- Botón sello circular central -->
+            <button type="button" class="envelope-seal-btn" aria-label="Abrir sobre">
+                <span class="text-base mb-0.5">✉️</span>
+                <span>Abrir<br>sobre</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         CONTENEDOR PRINCIPAL: HOJA DE CUADERNO
+         ===================================================================== -->
+    <main id="notebook-main" class="notebook-sheet notebook-hidden w-full max-w-2xl rounded-md pl-11 pr-5 py-8 sm:pl-16 sm:pr-10 sm:py-10 border border-stone-300">
+        <!-- Espiral metálico del cuaderno -->
+        <div class="notebook-spiral" aria-hidden="true"></div>
+
+        <!-- Botón flotante para controlar la música del paseo -->
+        <div class="flex justify-end items-center gap-2 mb-3">
+            <a id="link-audio-externo" href="https://basepic.com/R8F4vzKU" target="_blank" rel="noopener noreferrer" class="hidden font-typewriter text-xs font-bold bg-sky-100 hover:bg-sky-200 text-sky-950 px-3 py-1.5 rounded-full border border-sky-300 shadow-sm transition">
+                🔗 Abrir pista
+            </a>
+            <button id="btn-musica" type="button" onclick="alternarMusica()" class="font-typewriter text-xs font-bold bg-amber-100 hover:bg-amber-200 text-amber-950 px-3 py-1.5 rounded-full border border-amber-300 shadow-sm transition cursor-pointer inline-flex items-center gap-1.5" aria-label="Controlar música">
+                <span id="icono-musica">🎵</span>
+                <span id="texto-musica">Música: ON</span>
+            </button>
+        </div>
+
+        <!-- Elemento de audio externo para la canción del paseo -->
+        <audio id="audio-paseo" preload="auto" loop playsinline>
+            <source src="https://basepic.com/R8F4vzKU" type="audio/mpeg">
+            <source src="http://basepic.com/R8F4vzKU" type="audio/mpeg">
+        </audio>
+
+        <!-- Cintas adhesivas decorativas -->
+        <div class="washi-tape tape-top-left" aria-hidden="true"></div>
+        <div class="washi-tape tape-top-right" aria-hidden="true"></div>
+
+        <!-- ENCABEZADO DE LA CIRCULAR -->
+        <header class="border-b-2 border-slate-700 pb-5 mb-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <span class="font-typewriter text-xs sm:text-sm font-bold uppercase tracking-widest bg-amber-200 text-amber-950 px-3 py-1 rounded border border-amber-400">
+                    Circular N° 8345
+                </span>
+                <span class="font-hand text-base sm:text-lg font-bold text-pink-700 highlight-pink">
+                    Edición Especial: Solo Chicas ✨
+                </span>
+            </div>
+            <h1 class="font-typewriter text-2xl sm:text-4xl font-bold text-slate-900 tracking-tight mt-2">
+                PASEO DE CURSO 2026
+            </h1>
+        </header>
+
+        <!-- SALUDO Y CITACIÓN -->
+        <section class="mb-7 space-y-3 text-lg sm:text-xl leading-relaxed text-slate-800">
+            <p class="font-bold text-slate-900">
+                Estimadas compañeras y sobrevivientes del año laboral:
+            </p>
+            <p>
+                Por medio de la presente, se cita con carácter de urgencia recreativa a nuestra salida pedagógica fuera de la oficina. Queda estrictamente prohibido hablar de reuniones, metas o correos pendientes.
+            </p>
+        </section>
+
+        <!-- UBICACIÓN DEL PASEO -->
+        <section class="mb-7 bg-white/80 rounded-lg p-4 sm:p-5 border border-sky-200 shadow-sm">
+            <h2 class="font-typewriter text-sm sm:text-base font-bold uppercase tracking-wider text-sky-900 mb-3">
+                📍 Ubicación
+            </h2>
+            <div class="space-y-2 text-base sm:text-lg text-slate-800">
+                <div>
+                    <span class="font-typewriter text-xs sm:text-sm font-bold uppercase text-slate-600 mr-2">Lugar:</span>
+                    <span class="highlight-yellow font-bold text-slate-900">Refugio La Escondida</span>
+                </div>
+                <div>
+                    <span class="font-typewriter text-xs sm:text-sm font-bold uppercase text-slate-600 mr-2">Fecha y hora:</span>
+                    <span class="font-bold text-slate-900">Viernes 18 de diciembre, 16:00 hrs</span>
+                </div>
+            </div>
+
+            <!-- Contador regresivo -->
+            <div class="mt-4 pt-3 border-t border-sky-100">
+                <div class="font-typewriter text-xs uppercase tracking-wider text-slate-500 mb-2">
+                    ⏳ Cuenta regresiva para desconectar:
+                </div>
+                <div id="countdown-box" class="grid grid-cols-4 gap-2 text-center font-typewriter">
+                    <div class="bg-sky-50 border border-sky-200 rounded p-2">
+                        <div id="cd-dias" class="text-xl sm:text-2xl font-bold text-sky-900">00</div>
+                        <div class="text-[11px] text-slate-600 uppercase">Días</div>
+                    </div>
+                    <div class="bg-sky-50 border border-sky-200 rounded p-2">
+                        <div id="cd-horas" class="text-xl sm:text-2xl font-bold text-sky-900">00</div>
+                        <div class="text-[11px] text-slate-600 uppercase">Horas</div>
+                    </div>
+                    <div class="bg-sky-50 border border-sky-200 rounded p-2">
+                        <div id="cd-minutos" class="text-xl sm:text-2xl font-bold text-sky-900">00</div>
+                        <div class="text-[11px] text-slate-600 uppercase">Min</div>
+                    </div>
+                    <div class="bg-sky-50 border border-sky-200 rounded p-2">
+                        <div id="cd-segundos" class="text-xl sm:text-2xl font-bold text-sky-900">00</div>
+                        <div class="text-[11px] text-slate-600 uppercase">Seg</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ITINERARIO DEL PASEO -->
+        <section class="mb-7 bg-white/80 rounded-lg p-4 sm:p-5 border border-pink-200 shadow-sm">
+            <h2 class="font-typewriter text-sm sm:text-base font-bold uppercase tracking-wider text-pink-900 mb-4">
+                🗓️ Itinerario Oficial del Paseo
+            </h2>
+            <div class="relative border-l-2 border-dashed border-pink-300 ml-3 pl-5 space-y-4 text-base sm:text-lg text-slate-800">
+                <!-- 16:00 hrs -->
+                <div class="relative">
+                    <span class="absolute -left-[27px] top-1.5 w-3.5 h-3.5 rounded-full bg-pink-400 border-2 border-white shadow"></span>
+                    <div class="flex flex-wrap items-baseline gap-2">
+                        <span class="font-typewriter text-xs sm:text-sm font-bold bg-pink-100 text-pink-950 px-2 py-0.5 rounded border border-pink-300">
+                            16:00 hrs
+                        </span>
+                        <span class="font-bold text-slate-900">Pase de lista y llegada</span>
+                    </div>
+                    <p class="mt-1 text-slate-700 leading-snug">
+                        Recepción en el Refugio La Escondida, instalación en la cabaña y primer brindis de bienvenida (cero hablar de pega).
+                    </p>
+                </div>
+
+                <!-- 17:00 hrs -->
+                <div class="relative">
+                    <span class="absolute -left-[27px] top-1.5 w-3.5 h-3.5 rounded-full bg-sky-400 border-2 border-white shadow"></span>
+                    <div class="flex flex-wrap items-baseline gap-2">
+                        <span class="font-typewriter text-xs sm:text-sm font-bold bg-sky-100 text-sky-950 px-2 py-0.5 rounded border border-sky-300">
+                            17:00 hrs
+                        </span>
+                        <span class="font-bold text-slate-900">Sesión de piscina y sol (si es que tenemos)</span>
+                    </div>
+                    <p class="mt-1 text-slate-700 leading-snug">
+                        Chapuzón inaugural, bloqueador, fotos grupales de rigor y full relax.
+                    </p>
+                </div>
+
+                <!-- 19:30 hrs -->
+                <div class="relative">
+                    <span class="absolute -left-[27px] top-1.5 w-3.5 h-3.5 rounded-full bg-amber-400 border-2 border-white shadow"></span>
+                    <div class="flex flex-wrap items-baseline gap-2">
+                        <span class="font-typewriter text-xs sm:text-sm font-bold bg-amber-100 text-amber-950 px-2 py-0.5 rounded border border-amber-300">
+                            19:30 hrs
+                        </span>
+                        <span class="font-bold text-slate-900">Hora del bajón / Picoteo</span>
+                    </div>
+                    <p class="mt-1 text-slate-700 leading-snug">
+                        Apertura oficial de la mesa de snacks, cositas ricas y bebestibles refrescantes y copuchas.
+                    </p>
+                </div>
+
+                <!-- 22:00 hrs -->
+                <div class="relative">
+                    <span class="absolute -left-[27px] top-1.5 w-3.5 h-3.5 rounded-full bg-indigo-400 border-2 border-white shadow"></span>
+                    <div class="flex flex-wrap items-baseline gap-2">
+                        <span class="font-typewriter text-xs sm:text-sm font-bold bg-indigo-100 text-indigo-950 px-2 py-0.5 rounded border border-indigo-300">
+                            22:00 hrs
+                        </span>
+                        <span class="font-bold text-slate-900">Dinámicas y Karaoke / Baile</span>
+                    </div>
+                    <p class="mt-1 text-slate-700 leading-snug">
+                        Concursos express, música a cargo de la DJ oficial del paseo y pista libre.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CHECKLIST DE LA MOCHILA -->
+        <section class="mb-7 bg-white/75 rounded-lg p-4 sm:p-5 border border-amber-200 shadow-sm">
+            <div class="flex items-center justify-between gap-2 mb-3">
+                <h2 class="font-typewriter text-sm sm:text-base font-bold uppercase tracking-wider text-amber-950">
+                    🎒 Qué llevar en la mochila
+                </h2>
+                <span id="contador-mochila" class="font-typewriter text-xs sm:text-sm font-bold bg-amber-100 text-amber-900 px-2.5 py-0.5 rounded-full border border-amber-300">
+                    0/6 listos
+                </span>
+            </div>
+            <ul class="space-y-2.5 text-base sm:text-lg">
+                <li>
+                    <label class="flex items-center gap-3 cursor-pointer">
+                        <input type="checkbox" value="Traje de baño y ropa cómoda" class="mochila-item custom-checkbox w-5 h-5 accent-emerald-600 rounded" onchange="actualizarProgresoMochila()">
+                        <span>Traje de baño y ropa cómoda</span>
+                    </label>
+                </li>
+                <li>
+                    <label class="flex items-center gap-3 cursor-pointer">
+                        <input type="checkbox" value="Ganas de chismear (obligatorio)" class="mochila-item custom-checkbox w-5 h-5 accent-emerald-600 rounded" onchange="actualizarProgresoMochila()">
+                        <span>Ganas de chismear (obligatorio)</span>
+                    </label>
+                </li>
+                <li>
+                    <label class="flex items-center gap-3 cursor-pointer">
+                        <input type="checkbox" value="Mucha buena onda" class="mochila-item custom-checkbox w-5 h-5 accent-emerald-600 rounded" onchange="actualizarProgresoMochila()">
+                        <span>Mucha buena onda</span>
+                    </label>
+                </li>
+                <li>
+                    <label class="flex items-center gap-3 cursor-pointer">
+                        <input type="checkbox" value="Bloqueador y lentes del sol" class="mochila-item custom-checkbox w-5 h-5 accent-emerald-600 rounded" onchange="actualizarProgresoMochila()">
+                        <span>Bloqueador y lentes del sol</span>
+                    </label>
+                </li>
+                <li>
+                    <label class="flex items-center gap-3 cursor-pointer">
+                        <input type="checkbox" value="Cero correo de 'urgente' o 'para hoy'" class="mochila-item custom-checkbox w-5 h-5 accent-emerald-600 rounded" onchange="actualizarProgresoMochila()">
+                        <span>Cero correo de "urgente" o "para hoy"</span>
+                    </label>
+                </li>
+                <li>
+                    <label class="flex items-center gap-3 cursor-pointer">
+                        <input type="checkbox" value="Batería al 100% pa las fotos" class="mochila-item custom-checkbox w-5 h-5 accent-emerald-600 rounded" onchange="actualizarProgresoMochila()">
+                        <span>Batería al 100% pa las fotos</span>
+                    </label>
+                </li>
+            </ul>
+        </section>
+
+        <!-- SORTEO DE ROL -->
+        <section class="mb-7 bg-white/75 rounded-lg p-4 sm:p-5 border border-indigo-200 shadow-sm">
+            <h2 class="font-typewriter text-sm sm:text-base font-bold uppercase tracking-wider text-indigo-950 mb-3">
+                🎲 Sortear mi rol en el paseo
+            </h2>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="text-base sm:text-lg">
+                    <span class="text-slate-600">Tu cargo oficial:</span>
+                    <span id="rol-texto" class="italic text-slate-500 font-bold ml-1">Aún sin sortear</span>
+                </div>
+                <button id="btn-sortear-rol" type="button" onclick="sortearRol()" class="font-typewriter text-sm font-bold bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2.5 rounded-lg shadow transition inline-flex items-center justify-center gap-2 cursor-pointer">
+                    🎲 <span>Sortear mi rol en el paseo</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- COLILLA DE AUTORIZACIÓN -->
+        <div class="cut-line my-8"></div>
+
+        <section class="relative bg-white/90 rounded-lg p-5 sm:p-6 border-2 border-slate-800 shadow-md">
+            <!-- Timbre animado al firmar -->
+            <div id="timbre-autorizado" class="hidden absolute top-3 right-3 sm:top-4 sm:right-6 z-20 pointer-events-none select-none border-4 border-emerald-700 text-emerald-700 font-stamp text-xs sm:text-sm uppercase px-3 py-1.5 rounded bg-emerald-50/90 shadow">
+                <div>✅ AUTORIZADO</div>
+                <div class="text-[10px] tracking-widest">SIN PENDIENTES</div>
+            </div>
+
+            <h2 class="font-stamp text-lg sm:text-xl text-slate-900 uppercase tracking-wide mb-1">
+                ✍️ Autorización de Apoderado / Gerencia
+            </h2>
+            <p class="text-base sm:text-lg text-slate-700 mb-4">
+                Escribe tu nombre para firmar y timbrar tu asistencia al Refugio La Escondida:
+            </p>
+
+            <div class="mb-4">
+                <label for="input-nombre" class="font-typewriter block text-xs sm:text-sm font-bold text-slate-800 uppercase mb-1.5">
+                    Yo, (tu nombre y apellido): *
+                </label>
+                <input id="input-nombre" type="text" placeholder="Ej: Keka Galindo" class="w-full font-hand text-xl bg-transparent border-b-2 border-slate-600 focus:border-indigo-700 focus:outline-none py-1.5 px-1 text-slate-900">
+                <p id="mensaje-error" class="hidden text-sm text-rose-600 font-typewriter mt-1.5">
+                    ⚠️ Por favor escribe tu nombre antes de firmar.
+                </p>
+            </div>
+
+            <div class="mb-5 text-base sm:text-lg">
+                <span class="text-slate-700">Rol asignado:</span>
+                <span id="resumen-rol" class="highlight-pink font-bold text-slate-900 ml-1">Por sortear</span>
+            </div>
+
+            <!-- Botón principal de firma -->
+            <div class="flex justify-center items-center">
+                <button id="btn-firmar" type="button" onclick="firmarAutorizacion()" class="font-typewriter text-sm sm:text-base font-bold bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-3 rounded-lg border-b-4 border-emerald-800 shadow transition cursor-pointer">
+                    ✍️ Firmar autorización
+                </button>
+            </div>
+
+            <!-- Franja limpia para el botón travieso sin recuadro punteado -->
+            <div id="zona-escape-rojo" class="relative mt-4 h-14 w-full flex items-center justify-center overflow-visible">
+                <button id="btn-no-voy" type="button" class="font-typewriter text-xs sm:text-sm font-bold bg-rose-600 hover:bg-rose-700 text-white px-4 py-2 rounded-lg shadow cursor-pointer select-none">
+                    Aquí no trabajamos
+                </button>
+            </div>
+
+            <!-- Panel de confirmación visual al firmar -->
+            <div id="panel-whatsapp" class="hidden mt-5 pt-4 border-t border-slate-200 text-center">
+                <p class="text-base sm:text-lg text-emerald-800 font-bold">
+                    🎉 ¡Asistencia timbrada! Nos vemos en el Refugio La Escondida.
+                </p>
+            </div>
+
+            <p class="font-typewriter text-[11px] sm:text-xs text-slate-500 text-center mt-6">
+                Documento oficial válido solo para amigas del trabajo • Cero estrés garantizado
+            </p>
+        </section>
+    </main>
+
+    <!-- =====================================================================
+         LÓGICA INTERACTIVA DE LA INVITACIÓN
+         ===================================================================== -->
+    <script>
+        // Configuración de roles y frases interactivas
+        const ROLES_BUS = [
+            "🎧 DJ oficial del paseo.",
+            "📸 Fotógrafa oficial del chisme.",
+            "☀️ Encargada de buena vibra y bloqueador.",
+            "🍉 Catadora oficial de snacks y bebidas.",
+            "🚫 Fiscalizadora de cero correos laborales.",
+            "💃 Animadora de baile y karaoke."
+        ];
+
+        const FRASES_BOTON_TRAVIESO = [
+            "Aquí no trabajamos",
+            "¡Por ahí no es!",
+            "¿Segura que quieres ir?",
+            "¡Se me resbaló!",
+            "Intenta de nuevo 😜",
+            "¡Casi me pillas!"
+        ];
+
+        const URL_MUSICA_PASEO = "https://basepic.com/R8F4vzKU";
+
+        // Variables de estado
+        let rolSeleccionado = "";
+        let intentosEscape = 0;
+        let sobreAbierto = false;
+        let musicaActiva = false;
+        const audioPaseo = document.getElementById('audio-paseo');
+
+        if (audioPaseo) {
+            audioPaseo.volume = 0.85;
+            audioPaseo.addEventListener('error', () => {
+                // Si la URL corresponde a una página HTML o bloquea reproducción directa, mostrar acceso directo
+                const linkExterno = document.getElementById('link-audio-externo');
+                if (linkExterno) linkExterno.classList.remove('hidden');
+                actualizarBotonMusica('Toca "Abrir pista"');
+            });
+        }
+
+        /* -------------------------------------------------------------------
+           REPRODUCCIÓN DE AUDIO EXTERNO AL ABRIR EL SOBRE
+           ------------------------------------------------------------------- */
+        async function iniciarCancionPaseo() {
+            musicaActiva = true;
+            actualizarBotonMusica();
+
+            if (!audioPaseo) return;
+
+            try {
+                if (!audioPaseo.src && audioPaseo.querySelectorAll('source').length === 0) {
+                    audioPaseo.src = URL_MUSICA_PASEO;
+                }
+                await audioPaseo.play();
+            } catch (error) {
+                console.warn('No se pudo reproducir el enlace directamente:', error);
+                const linkExterno = document.getElementById('link-audio-externo');
+                if (linkExterno) linkExterno.classList.remove('hidden');
+                actualizarBotonMusica('Toca Música: ON');
+            }
+        }
+
+        function actualizarBotonMusica(estadoPersonalizado) {
+            const icono = document.getElementById('icono-musica');
+            const texto = document.getElementById('texto-musica');
+            if (!icono || !texto) return;
+
+            if (estadoPersonalizado) {
+                icono.textContent = '⚠️';
+                texto.textContent = estadoPersonalizado;
+                return;
+            }
+
+            if (musicaActiva) {
+                icono.textContent = '🎵';
+                texto.textContent = 'Música: ON';
+            } else {
+                icono.textContent = '🔇';
+                texto.textContent = 'Música: OFF';
+            }
+        }
+
+        async function alternarMusica() {
+            if (musicaActiva) {
+                musicaActiva = false;
+                if (audioPaseo) {
+                    audioPaseo.pause();
+                }
+                actualizarBotonMusica();
+            } else {
+                await iniciarCancionPaseo();
+            }
+        }
+
+        /* -------------------------------------------------------------------
+           ANIMACIÓN DE APERTURA DEL SOBRE MANILA
+           ------------------------------------------------------------------- */
+        function abrirSobre() {
+            if (sobreAbierto) return;
+            sobreAbierto = true;
+
+            const wrapper = document.getElementById('envelope-wrapper');
+            const overlay = document.getElementById('envelope-overlay');
+            const notebook = document.getElementById('notebook-main');
+
+            // Desbloquear permiso de audio con el gesto del usuario en silencio,
+            // y pausar inmediatamente para que empiece justo al abrirse la circular
+            if (audioPaseo) {
+                audioPaseo.muted = true;
+                audioPaseo.play().then(() => {
+                    audioPaseo.pause();
+                    audioPaseo.currentTime = 0;
+                    audioPaseo.muted = false;
+                }).catch(() => {
+                    audioPaseo.muted = false;
+                });
+            }
+
+            // 1. Abrir la solapa 3D y luego deslizar la carta hacia arriba desde el interior
+            wrapper.classList.add('open');
+
+            // 2. Desvanecer el sobre tras terminar de salir la hoja, desplegar la circular completa e iniciar la canción
+            setTimeout(() => {
+                overlay.classList.add('fade-out');
+                notebook.classList.remove('notebook-hidden');
+                notebook.classList.add('notebook-revealed');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+
+                iniciarCancionPaseo();
+            }, 1350);
+        }
+
+        // Si el usuario toca o hace clic dentro de la circular ya abierta y la música debía estar activa, reanudar reproducción
+        document.addEventListener('pointerdown', () => {
+            if (sobreAbierto && musicaActiva && audioPaseo && audioPaseo.paused) {
+                audioPaseo.play().catch(() => {});
+            }
+        }, { passive: true });
+
+        /* -------------------------------------------------------------------
+           1. FUNCIONES: CHECKLIST DE MOCHILA Y SORTEO DE ROL
+           ------------------------------------------------------------------- */
+        function actualizarProgresoMochila() {
+            const checkboxes = document.querySelectorAll('.mochila-item');
+            const total = checkboxes.length;
+            const marcados = Array.from(checkboxes).filter(cb => cb.checked).length;
+            const contador = document.getElementById('contador-mochila');
+
+            if (contador) {
+                contador.textContent = `${marcados}/${total} listos`;
+            }
+        }
+
+        function sortearRol() {
+            const rolTexto = document.getElementById('rol-texto');
+            const resumenRol = document.getElementById('resumen-rol');
+            const btnSortear = document.getElementById('btn-sortear-rol');
+
+            if (!rolTexto || !resumenRol || !btnSortear) return;
+
+            btnSortear.disabled = true;
+            rolTexto.classList.remove('italic', 'text-slate-500');
+            rolTexto.classList.add('text-indigo-900');
+
+            // Efecto visual de ruleta rápida antes de detenerse
+            let vueltas = 0;
+            const maxVueltas = 14;
+            const intervalo = setInterval(() => {
+                const indiceAleatorio = Math.floor(Math.random() * ROLES_BUS.length);
+                rolTexto.textContent = ROLES_BUS[indiceAleatorio];
+                vueltas++;
+
+                if (vueltas >= maxVueltas) {
+                    clearInterval(intervalo);
+                    // Selección final definitiva
+                    const indiceFinal = Math.floor(Math.random() * ROLES_BUS.length);
+                    rolSeleccionado = ROLES_BUS[indiceFinal];
+
+                    rolTexto.textContent = rolSeleccionado;
+                    resumenRol.textContent = rolSeleccionado;
+                    btnSortear.disabled = false;
+                    btnSortear.innerHTML = '🔄 <span>Volver a sortear rol</span>';
+                }
+            }, 75);
+        }
+
+        /* -------------------------------------------------------------------
+           2. FUNCIÓN: BOTÓN TRAVIESO EN SU PROPIA FRANJA EXCLUSIVA
+           ------------------------------------------------------------------- */
+        const btnNoVoy = document.getElementById('btn-no-voy');
+        const zonaEscapeRojo = document.getElementById('zona-escape-rojo');
+        let ultimoX = 0;
+
+        function escaparBoton(e) {
+            if (e) e.preventDefault();
+            
+            intentosEscape++;
+            
+            // Cambiar el texto del botón ANTES de medir su ancho real
+            const fraseAleatoria = FRASES_BOTON_TRAVIESO[intentosEscape % FRASES_BOTON_TRAVIESO.length];
+            btnNoVoy.textContent = fraseAleatoria;
+
+            const anchoZona = zonaEscapeRojo.clientWidth;
+            const altoZona = zonaEscapeRojo.clientHeight;
+            const anchoBoton = btnNoVoy.offsetWidth;
+            const altoBoton = btnNoVoy.offsetHeight;
+            const margen = 10;
+
+            // El botón parte centrado en su franja; calculamos el desplazamiento máximo sin cortarse
+            const maxDesplazamientoX = Math.max(0, (anchoZona - anchoBoton) / 2 - margen);
+            const maxDesplazamientoY = Math.max(0, (altoZona - altoBoton) / 2 - 6);
+
+            let nuevoX = 0;
+            if (maxDesplazamientoX > 15) {
+                // Alternar lados o saltar lejos de la posición anterior para que se note el escape
+                const direccion = ultimoX >= 0 ? -1 : 1;
+                nuevoX = direccion * (maxDesplazamientoX * (0.45 + Math.random() * 0.55));
+            }
+
+            const nuevoY = (Math.random() * 2 - 1) * maxDesplazamientoY;
+            const randomRot = (Math.random() * 10) - 5;
+
+            ultimoX = nuevoX;
+            btnNoVoy.style.transform = `translate(${nuevoX}px, ${nuevoY}px) rotate(${randomRot}deg)`;
+        }
+
+        // Eventos para computador (pasar el mouse) y celular (tocar)
+        btnNoVoy.addEventListener('mouseover', escaparBoton);
+        btnNoVoy.addEventListener('touchstart', escaparBoton, { passive: false });
+        btnNoVoy.addEventListener('click', escaparBoton);
+
+        /* -------------------------------------------------------------------
+           3. FUNCIÓN: FIRMAR AUTORIZACIÓN Y LANZAR CONFETI
+           ------------------------------------------------------------------- */
+        function firmarAutorizacion() {
+            const inputNombre = document.getElementById('input-nombre');
+            const nombre = inputNombre.value.trim();
+            const mensajeError = document.getElementById('mensaje-error');
+            const timbre = document.getElementById('timbre-autorizado');
+            const panelWhatsapp = document.getElementById('panel-whatsapp');
+            const btnFirmar = document.getElementById('btn-firmar');
+
+            // Validar que haya escrito su nombre
+            if (!nombre) {
+                mensajeError.classList.remove('hidden');
+                inputNombre.focus();
+                return;
+            }
+
+            // Ocultar mensaje de error si estaba visible
+            mensajeError.classList.add('hidden');
+
+            // Si no sorteó rol antes, le asignamos uno sorpresa automáticamente
+            if (!rolSeleccionado) {
+                const indiceSorpresa = Math.floor(Math.random() * ROLES_BUS.length);
+                rolSeleccionado = ROLES_BUS[indiceSorpresa];
+                document.getElementById('rol-texto').textContent = rolSeleccionado;
+                document.getElementById('rol-texto').classList.remove('italic', 'text-slate-500');
+                document.getElementById('rol-texto').classList.add('text-indigo-900');
+                document.getElementById('resumen-rol').textContent = rolSeleccionado;
+            }
+
+            // Mostrar y animar el timbre de "AUTORIZADO POR GERENCIA"
+            timbre.classList.remove('hidden');
+            timbre.classList.remove('stamp-animated');
+            void timbre.offsetWidth; // Reiniciar animación CSS
+            timbre.classList.add('stamp-animated');
+
+            // Esconder la franja del botón travieso "No puedo ir" porque ya firmó
+            zonaEscapeRojo.style.display = 'none';
+
+            // Cambiar estado del botón principal
+            btnFirmar.innerHTML = '✅ ¡Autorización Firmada!';
+            btnFirmar.classList.remove('bg-emerald-600', 'hover:bg-emerald-700');
+            btnFirmar.classList.add('bg-slate-800', 'border-slate-950');
+
+            // Lanzar confeti festivo
+            if (typeof confetti === 'function') {
+                confetti({
+                    particleCount: 90,
+                    spread: 70,
+                    origin: { y: 0.6 }
+                });
+            }
+
+            // Mostrar mensaje de confirmación en pantalla
+            panelWhatsapp.classList.remove('hidden');
+            
+            setTimeout(() => {
+                panelWhatsapp.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }, 300);
+        }
+
+        /* -------------------------------------------------------------------
+           4. FUNCIÓN: CONTADOR REGRESIVO AL 18 DE DICIEMBRE 2026 - 16:00 HRS
+           ------------------------------------------------------------------- */
+        function actualizarCuentaRegresiva() {
+            const fechaEvento = new Date("2026-12-18T16:00:00").getTime();
+            const ahora = new Date().getTime();
+            const diferencia = fechaEvento - ahora;
+
+            const countdownBox = document.getElementById('countdown-box');
+            if (!countdownBox) return;
+
+            if (diferencia <= 0) {
+                countdownBox.innerHTML = "<span>🎉 ¡Llegó la hora del paseo! 🎉</span>";
+                return;
+            }
+
+            const dias = Math.floor(diferencia / (1000 * 60 * 60 * 24));
+            const horas = Math.floor((diferencia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutos = Math.floor((diferencia % (1000 * 60 * 60)) / (1000 * 60));
+            const segundos = Math.floor((diferencia % (1000 * 60)) / 1000);
+
+            document.getElementById('cd-dias').textContent = String(dias).padStart(2, '0');
+            document.getElementById('cd-horas').textContent = String(horas).padStart(2, '0');
+            document.getElementById('cd-minutos').textContent = String(minutos).padStart(2, '0');
+            document.getElementById('cd-segundos').textContent = String(segundos).padStart(2, '0');
+        }
+
+        actualizarCuentaRegresiva();
+        setInterval(actualizarCuentaRegresiva, 1000);
+    </script>
+</body>
+</html>
